@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PubMed MeSH Prediction Console</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- ─── GLOBAL HEADER BAR ─── -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-area" id="logo-home">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="logo-icon">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <span class="logo-text">MeSH<span class="text-primary">.AI</span></span>
+      </div>
+
+      <!-- Navigation links (Visible on Landing Page only) -->
+      <nav class="nav-links" id="landing-nav">
+        <a href="#features">Pipeline Features</a>
+        <a href="#api-docs">API Integration</a>
+      </nav>
+
+      <!-- View Switcher & Action Buttons -->
+      <div class="header-actions">
+        <!-- Landing View CTA -->
+        <button id="btn-launch-header" class="btn btn-primary btn-sm">Launch App</button>
+        
+        <!-- Console View Actions (Hidden by default) -->
+        <div id="console-header-actions" class="console-actions hidden">
+          <button id="btn-refresh" class="btn btn-secondary btn-sm">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+            </svg>
+            <span>Refresh</span>
+          </button>
+          <button id="btn-exit-console" class="btn btn-quiet btn-sm">Exit App</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── MAIN CONTENT VIEW SWITCHER ─── -->
+  <main class="app-main">
+
+    <!-- ════════════════════ VIEW 1: LANDING PAGE ════════════════════ -->
+    <section id="view-landing" class="view-section active">
+      
+      <!-- HERO SECTION -->
+      <section class="hero-section landing-section">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <span class="badge">TECHNICAL PROPOSAL FOR NCBI / PUBMED</span>
+            <h1>Automate Medical Subject Headings (MeSH) Indexing</h1>
+            <p class="hero-subtitle">
+              A lightweight semantic indexing workspace powered by BioBERT. Parse PubMed XML records or raw text to predict official subject headings in milliseconds, reducing manual curation backlogs.
+            </p>
+            <div class="hero-actions">
+              <button id="btn-launch-hero" class="btn btn-primary">Start Predicting</button>
+              <a href="#api-docs" class="btn btn-secondary">View Integration API</a>
+            </div>
+          </div>
+          
+          <div class="hero-preview">
+            <div class="preview-card">
+              <div class="preview-card-header">
+                <div class="preview-card-meta">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="meta-icon">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                  </svg>
+                  <span class="preview-pmid">PMID: 33579023</span>
+                </div>
+                <span class="badge-status">Auto-Indexed</span>
+              </div>
+              <div class="preview-card-body">
+                <div class="preview-tags-container">
+                  <div class="preview-tag-chip">
+                    <span class="tag-name">Humans</span>
+                    <span class="tag-score score-high">99%</span>
+                  </div>
+                  <div class="preview-tag-chip">
+                    <span class="tag-name">Antiviral Agents</span>
+                    <span class="tag-score score-high">93%</span>
+                  </div>
+                  <div class="preview-tag-chip">
+                    <span class="tag-name">SARS-CoV-2</span>
+                    <span class="tag-score score-high">88%</span>
+                  </div>
+                  <div class="preview-tag-chip">
+                    <span class="tag-name">Viral Proteins</span>
+                    <span class="tag-score score-medium">74%</span>
+                  </div>
+                  <div class="preview-tag-chip">
+                    <span class="tag-name">Molecular Docking</span>
+                    <span class="tag-score score-neutral">38%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES SECTION -->
+      <section id="features" class="section-padding landing-section">
+        <div class="section-header">
+          <h2>Engineered for PubMed's Curation Pipeline</h2>
+          <p>Factual, high-utility features designed to directly fit NCBI Entrez data workflows.</p>
+        </div>
+        
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+            </div>
+            <h3>PubMed E-Utils XML Ingestion</h3>
+            <p>Queries PubMed's Entrez server directly using PMIDs. Handles parsing for single or multi-section structured abstracts (Introduction, Methods, Results, Conclusion) natively.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <h3>BioBERT Model Classification</h3>
+            <p>Queries a specialized BioBERT neural network trained specifically on official NLM Medical Subject Headings (MeSH), yielding contextual predictions in milliseconds.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </div>
+            <h3>Standard Cataloging Exports</h3>
+            <p>Downloads indexed records directly into standard JSON payloads or formatted CSV files, facilitating seamless insertion into staging databases.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEVELOPER API DOCUMENTATION -->
+      <section id="api-docs" class="section-padding api-section landing-section">
+        <div class="api-container">
+          <div class="api-text-column">
+            <h2>Direct API Integration</h2>
+            <p class="section-desc">
+              MeSH.AI endpoints can be consumed by external cataloging trigger scripts or submission systems. Query predictions directly using a simple JSON POST request.
+            </p>
+            <div class="api-details">
+              <div class="api-meta">
+                <span class="method">POST</span>
+                <span class="url">/predict</span>
+              </div>
+              <p class="api-param-hint"><strong>Parameters:</strong> <code>title</code> (str), <code>abstract</code> (str), <code>top_k</code> (int), <code>threshold</code> (float)</p>
+            </div>
+          </div>
+
+          <div class="api-code-column">
+            <div class="code-card">
+              <div class="code-card-header">
+                <span>cURL Request Example</span>
+              </div>
+              <pre><code>curl -X POST "https://api.mesh.ai/predict" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "A SARS-CoV-2 protein interaction map...",
+    "abstract": "The viral proteins interact with human proteins...",
+    "top_k": 50,
+    "threshold": 0
+  }'</code></pre>
+            </div>
+
+            <div class="code-card">
+              <div class="code-card-header">
+                <span>JSON Response Schema</span>
+              </div>
+              <pre><code>[
+  { "term": "Humans", "score": 0.9942 },
+  { "term": "SARS-CoV-2", "score": 0.8872 },
+  { "term": "Viral Proteins", "score": 0.7418 }
+]</code></pre>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="landing-footer">
+        <p>&copy; 2026 MeSH.AI Technical Proposal. Evaluation copy developed for NCBI / NLM database teams.</p>
+      </footer>
+
+    </section>
+
+    <!-- ════════════════════ VIEW 2: APP CONSOLE ════════════════════ -->
+    <section id="view-console" class="view-section">
+      <div class="workspace-grid">
+
+        <!-- ══ LEFT COLUMN: INPUTS ══ -->
+        <section class="workspace-column left-column">
+          
+          <!-- Header row -->
+          <div class="column-header">
+            <p class="subtitle">Enter a PMID to auto-fill, or type manually.</p>
+            <button id="btn-clear" class="btn btn-secondary btn-sm">Clear all</button>
+          </div>
+
+          <!-- Ingestion Card -->
+          <div class="card bg-slate-50">
+            <div class="card-title">
+              <h2>Fetch from PubMed</h2>
+            </div>
+            
+            <div class="form-group">
+              <label for="input-pmid">PubMed PMID</label>
+              <div class="input-action-row">
+                <input type="text" id="input-pmid" placeholder="e.g. 33579023" class="form-input">
+                <button id="btn-fetch" class="btn btn-fetch-action btn-sm">Fetch</button>
+              </div>
+            </div>
+            
+            <!-- Fetch Alert Container -->
+            <div id="fetch-alert-container"></div>
+          </div>
+
+          <!-- Manual Form Card -->
+          <div class="card card-flex">
+            <div class="card-title">
+              <h2>Enter Manually</h2>
+            </div>
+
+            <div class="form-group">
+              <label for="input-title">Title <span class="required">*</span></label>
+              <input type="text" id="input-title" placeholder="Enter the article title..." class="form-input">
+            </div>
+
+            <div class="form-group form-group-flex">
+              <label for="input-abstract">Abstract <span class="required">*</span></label>
+              <div class="textarea-container">
+                <textarea id="input-abstract" placeholder="Paste or type the abstract text here..." class="form-input"></textarea>
+                <div id="word-count" class="word-counter">0 words</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Button -->
+          <div class="predict-action-container">
+            <button id="btn-predict" class="btn btn-primary">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+              </svg>
+              <span>Predict MeSH Terms</span>
+              <span id="predict-spinner" class="spinner hidden"></span>
+            </button>
+            <div id="predict-alert-container"></div>
+          </div>
+
+        </section>
+
+        <!-- ══ RIGHT COLUMN: RESULTS ══ -->
+        <section class="workspace-column right-column">
+
+          <!-- 1. EMPTY STATE -->
+          <div id="results-empty" class="results-state-view active">
+            <div class="empty-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+              </svg>
+            </div>
+            <h3>Predictions will appear here</h3>
+            <p>Fill in the title and abstract on the left, then click Predict MeSH Terms.</p>
+          </div>
+
+          <!-- 2. LOADING STATE -->
+          <div id="results-loading" class="results-state-view">
+            <span class="spinner spinner-lg"></span>
+            <h3>Predicting MeSH terms...</h3>
+            <p>Retrieving model tags from HF BioBERT workspace...</p>
+          </div>
+
+          <!-- 3. RESULTS STATE -->
+          <div id="results-content" class="results-state-view">
+            <div class="results-header">
+              <div class="results-header-left">
+                <h2>Predicted MeSH Terms</h2>
+                <span id="terms-count-display" class="terms-count-text"></span>
+              </div>
+              
+
+            </div>
+
+            <!-- Unified Toolbar (Search & Sort on single line) -->
+            <div class="results-controls">
+              <div class="filter-wrapper">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="search-filter" placeholder="Filter predicted MeSH terms..." class="form-input">
+              </div>
+
+              <div class="sort-wrapper">
+                <select id="select-sort" class="form-select">
+                  <option value="score-desc">Confidence (High &rarr; Low)</option>
+                  <option value="score-asc">Confidence (Low &rarr; High)</option>
+                  <option value="alpha-asc">Alphabetical (A &rarr; Z)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Table Container -->
+            <div class="table-container">
+              <table class="results-table">
+                <thead>
+                  <tr>
+                    <th class="col-rank">#</th>
+                    <th class="col-term">MeSH Term</th>
+                    <th class="col-score">Confidence</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body">
+                  <!-- Dynamically generated rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
